@@ -1,0 +1,6 @@
+cluster,pattern,crimes,share_pct,peak_hours,weekend_pct,top_months,top_crime_types,violent_pct,arrest_rate_pct
+0,Weekday Afternoon / Evening Rush,157477,26.420852536688404,"15:00, 16:00, 17:00",0.0,"Jul, Oct, Sep","Theft, Battery, Assault",32.138661518824975,16.399220203585287
+1,Weekday Morning-Midday,133694,22.430637229817812,"12:00, 11:00, 10:00",0.0,"Jul, Oct, Sep","Theft, Battery, Criminal Damage",28.866665669364373,13.266115158496266
+2,Weekday Evening / Night,132926,22.30178530383385,"00:00, 20:00, 21:00",0.0,"Jul, Aug, Sep","Battery, Theft, Criminal Damage",34.188947233799254,16.137550215909606
+3,Weekend Afternoon / Evening,95603,16.039883697714725,"12:00, 17:00, 18:00",100.0,"Aug, Nov, Oct","Theft, Battery, Assault",34.37967427800383,16.60198947731766
+4,Weekend Evening / Night,76333,12.806841231945212,"00:00, 22:00, 01:00",100.0,"Aug, Jul, Sep","Battery, Theft, Criminal Damage",38.077895536661735,14.517967327368241

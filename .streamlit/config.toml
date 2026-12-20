@@ -1,0 +1,27 @@
+[theme]
+base = "dark"
+# Each page paints its own colour (blue / red / yellow / green / pink / grey) in app/theme.py.
+# The values here are neutral so widgets sit well on every page.
+primaryColor = "#f2c14e"            # gold: sliders, toggles, focus rings, selected pills
+backgroundColor = "#07090e"
+secondaryBackgroundColor = "#141821"
+textColor = "#e8eef9"
+linkColor = "#f2c14e"
+borderColor = "#2a3242"
+dataframeBorderColor = "#2a3242"
+dataframeHeaderBackgroundColor = "#11141b"
+redColor = "#ff6b6b"
+yellowColor = "#f2c14e"
+blueColor = "#4f9dff"
+baseRadius = "medium"
+showWidgetBorder = true
+font = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Chakra Petch:https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap, sans-serif"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap, monospace"
+chartCategoricalColors = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

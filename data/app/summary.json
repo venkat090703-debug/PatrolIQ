@@ -1,0 +1,29 @@
+{
+  "raw_rows": 600000,
+  "total_crimes": 596033,
+  "date_min": "2024-06-18 05:00:00",
+  "date_max": "2026-12-11 00:00:00",
+  "n_days": 907,
+  "crime_types": 31,
+  "districts": 23,
+  "beats": 274,
+  "community_areas": 77,
+  "arrest_rate": 0.15429682584689103,
+  "domestic_rate": 0.18886538161477637,
+  "violent_rate": 0.3298206642920778,
+  "app_sample_size": 100000,
+  "zone_algorithm": "KMeans",
+  "zone_column": "geo_kmeans",
+  "top_types": {
+    "THEFT": 136858,
+    "BATTERY": 107604,
+    "CRIMINAL DAMAGE": 65455,
+    "ASSAULT": 53953,
+    "MOTOR VEHICLE THEFT": 45641,
+    "OTHER OFFENSE": 40263,
+    "DECEPTIVE PRACTICE": 35976,
+    "BURGLARY": 28021,
+    "NARCOTICS": 16744,
+    "ROBBERY": 15210
+  }
+}

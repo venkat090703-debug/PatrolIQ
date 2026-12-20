@@ -1,0 +1,23 @@
+[
+  {
+    "name": "PatrolIQ-GeoHotspot",
+    "version": 1,
+    "run_id": "f59ebd2506a34374b6435842ad14b962",
+    "status": "READY",
+    "created": "2026-12-19T18:47:36.085000"
+  },
+  {
+    "name": "PatrolIQ-PCA",
+    "version": 1,
+    "run_id": "c4e7c8417044476dbd7679e5ba31d8e6",
+    "status": "READY",
+    "created": "2026-12-19T18:48:39.479000"
+  },
+  {
+    "name": "PatrolIQ-TemporalPattern",
+    "version": 1,
+    "run_id": "237d6d567b97460a82d20216003a8967",
+    "status": "READY",
+    "created": "2026-12-19T18:48:19.656000"
+  }
+]

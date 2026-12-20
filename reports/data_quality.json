@@ -1,0 +1,49 @@
+{
+  "raw": {
+    "rows": 600000,
+    "columns": 22,
+    "duplicate_ids": 0,
+    "duplicate_rows": 0,
+    "missing_by_column": {
+      "location_description": 2859,
+      "ward": 1,
+      "community_area": 11,
+      "x_coordinate": 3940,
+      "y_coordinate": 3940,
+      "latitude": 3940,
+      "longitude": 3940,
+      "location": 3940
+    },
+    "missing_pct_by_column": {
+      "location_description": 0.476,
+      "ward": 0.0,
+      "community_area": 0.002,
+      "x_coordinate": 0.657,
+      "y_coordinate": 0.657,
+      "latitude": 0.657,
+      "longitude": 0.657,
+      "location": 0.657
+    },
+    "coords_outside_chicago": 0,
+    "unparseable_dates": 0,
+    "date_min": "2024-06-18 05:00:00",
+    "date_max": "2026-12-11 00:00:00",
+    "primary_types": 31,
+    "location_descriptions": 135,
+    "districts": 24,
+    "arrest_values": {
+      "False": 507687,
+      "True": 92313
+    },
+    "midnight_timestamps_pct": 3.68
+  },
+  "cleaning": {
+    "start": 600000,
+    "after_dedup": 600000,
+    "after_bad_dates": 600000,
+    "after_missing_coords": 596060,
+    "after_bbox_filter": 596060,
+    "after_admin_fill": 596033,
+    "final": 596033
+  }
+}

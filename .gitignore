@@ -1,0 +1,19 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# large / regenerable data (the app only needs data/app/)
+data/raw/
+data/processed/
+
+# local MLflow store (snapshot exported to data/app/mlflow_runs.csv)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# personal study material (kept local)
+TUTORIAL.md
+VIVA_PREP.md
+VIVA_PREP.pdf

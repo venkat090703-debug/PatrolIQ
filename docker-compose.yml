@@ -1,0 +1,19 @@
+# docker compose up --build   ->  app: http://localhost:8501   MLflow UI: http://localhost:5000
+services:
+  app:
+    build: .
+    image: patroliq-app
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    command: mlflow ui --backend-store-uri sqlite:////mlflow/mlflow.db --host 0.0.0.0 --port 5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow.db:/mlflow/mlflow.db
+      - ./mlruns:/mlflow/mlruns
+    working_dir: /mlflow
+    profiles: ["mlflow"]   # start with: docker compose --profile mlflow up

@@ -1,0 +1,6 @@
+profile,label,crime_types,n_types,night_share_pct,weekend_pct
+0,Late-night crimes (peak 22:00),"Arson, Battery, Burglary, Concealed Carry License Violation, Criminal Damage, Criminal Sexual Assault, Homicide, Motor Vehicle Theft, Robbery",9,47.775861873460826,31.802081019196148
+1,Daytime crimes (peak 12:00),"Assault, Criminal Trespass, Deceptive Practice, Intimidation, Narcotics, Offense Involving Children, Other Offense, Sex Offense, Stalking, Theft",10,24.27420543980478,25.462236311406215
+2,Late-night crimes (peak 21:00),Liquor Law Violation,1,50.40485829959515,29.1497975708502
+3,Evening crimes (peak 20:00),Prostitution,1,70.02012072434609,11.670020120724347
+4,Evening crimes (peak 19:00),"Interference With Public Officer, Public Peace Violation, Weapons Violation",3,42.6384873118795,31.728029241375495
