@@ -335,14 +335,14 @@ BASE_CSS = """
 :root { --ink:#e8eef9; --ink-2:#a9b6c8; --gold:#f2c14e; --red:#ff6b6b; --gap:18px; --radius:16px;
   --display:'Chakra Petch','Segoe UI',sans-serif; --body:'Space Grotesk','Segoe UI',sans-serif;
   --mono:'JetBrains Mono',Consolas,monospace; }
-.stApp { background-attachment: fixed !important; }
+.stApp { isolation: isolate; }
 .stApp, .stMarkdown, .stMarkdown p, li, label, input, textarea { font-family: var(--body); }
 [data-testid="stIconMaterial"] { font-family: 'Material Symbols Rounded' !important; }
 h1, h2, h3, h4 { font-family: var(--display) !important; letter-spacing:.01em; }
 ::selection { background: rgba(var(--acc-rgb),.35); }
 a { color: var(--acc-2); }
 
-[data-testid="stHeader"] { background: rgba(var(--base-rgb),.72); backdrop-filter: blur(16px);
+[data-testid="stHeader"] { background: rgba(var(--base-rgb),.94);
   border-bottom: 1px solid rgba(var(--acc-rgb),.22); }
 [data-testid="stTopNavLink"] { border-radius:10px; transition: background .15s ease; }
 [data-testid="stTopNavLink"] span { font-family: var(--display); font-weight:600; letter-spacing:.05em;
@@ -361,34 +361,19 @@ a { color: var(--acc-2); }
 [data-testid="stHorizontalBlock"] { gap: var(--gap) !important; }
 
 /* ---------- page transition ---------- */
-/* 1. a curtain in the page's colour wipes downward behind a scanning line (plays once per page: it is part of the
-      page's style block, which is only re-created when the page changes) */
-.piq-curtain { position:fixed; inset:0; z-index:999990; pointer-events:none;
+/* A curtain in the page's colour slides away downward, led by a scanning line. It plays once per page: it is part
+   of the page's style block, which is only re-created when the page changes. Only transform is animated, which the
+   GPU runs, so it stays smooth while the page's charts draw. Content is never held back: each block shows the
+   moment Streamlit sends it, so a page never builds itself up in visible steps. */
+.piq-curtain { position:fixed; inset:0; z-index:999990; pointer-events:none; will-change: transform;
   background: radial-gradient(900px 520px at 50% 42%, rgba(var(--glow-rgb),.55), transparent 70%), rgb(var(--base-rgb));
-  animation: piq-curtain .75s cubic-bezier(.65,0,.35,1) .05s both; }
+  animation: piq-curtain .42s cubic-bezier(.65,0,.35,1) both; }
 .piq-curtain i { position:absolute; left:0; right:0; top:0; height:2px;
   background: linear-gradient(90deg, transparent, var(--acc-2), var(--acc), var(--acc-2), transparent);
-  box-shadow: 0 0 22px 5px rgba(var(--acc-rgb),.65); animation: piq-scan .75s cubic-bezier(.65,0,.35,1) .05s both; }
-@keyframes piq-curtain { 0% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(100% 0 0 0); visibility: hidden; } }
-@keyframes piq-scan { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-/* 2. the page's blocks rise in one after another (the first block holds the curtain: it must not move) */
-@keyframes piq-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > * {
-  animation: piq-rise .6s cubic-bezier(.2,.75,.25,1) both; animation-delay: .62s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :first-child { animation: none; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(2) { animation-delay: 0.18s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(3) { animation-delay: 0.23s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(4) { animation-delay: 0.28s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(5) { animation-delay: 0.33s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(6) { animation-delay: 0.38s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(7) { animation-delay: 0.43s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(8) { animation-delay: 0.48s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(9) { animation-delay: 0.53s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(10) { animation-delay: 0.58s; }
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(11) { animation-delay: 0.63s; }
+  box-shadow: 0 0 22px 5px rgba(var(--acc-rgb),.65); }
+@keyframes piq-curtain { 0% { transform: translateY(0); } 100% { transform: translateY(100%); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
-  .piq-curtain { display: none; }
-  [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > * { animation: none !important; } }
+  .piq-curtain { display: none; } }
 
 /* ---------- app name: a larger logo in the top bar ---------- */
 [data-testid="stHeaderLogo"] { height: 46px !important; max-height: none !important; }
@@ -535,7 +520,7 @@ a { color: var(--acc-2); }
   .piq-card { padding: 13px 14px; }
   .piq-note { font-size: .78rem; }
   .piq-foot { flex-direction: column; font-size: .68rem; }
-  .stApp { background-size: 420px auto, 320px auto, auto, auto, auto, auto !important; }
+  .stApp::before { background-size: 420px auto, 320px auto, auto, auto, auto, auto !important; }
 }
 """
 
@@ -597,7 +582,7 @@ THEME_CSS = {
 .piq-hero .badge .core { display:none; }
 [data-testid="stPlotlyChart"], [data-testid="stDataFrame"], [data-testid="stImage"], [class*="st-key-panel"],
 .piq-stat, .piq-card, [data-testid="stExpander"] details {
-  background: rgba(var(--surface-rgb),.62); backdrop-filter: blur(14px);
+  background: rgba(var(--surface-rgb),.84);
   border: 1px solid rgba(var(--acc-rgb),.30);
   box-shadow: 0 0 0 1px rgba(255,255,255,.03), 0 22px 50px -30px rgba(var(--acc-rgb),.6); }
 .piq-sec { justify-content:center; text-align:center; }
@@ -655,7 +640,11 @@ def build_css(key: str, art_a: str, art_b: str) -> str:
     vars_ = (f":root {{ --acc:{t['acc']}; --acc-2:{t['acc2']}; --glow:{t['glow']}; --on:{t['on']};"
              f" --acc-rgb:{rgb(t['acc'])}; --glow-rgb:{rgb(t['glow'])}; --deep-rgb:{rgb(t['deep'])};"
              f" --base-rgb:{rgb(t['base'])}; --surface-rgb:{rgb(t['surface'])}; }}")
-    bg = (f'.stApp {{ background: url("{data_uri(art_a)}") {pa} no-repeat, url("{data_uri(art_b)}") {pb} no-repeat,'
+    # the art sits on its own fixed layer (not background-attachment: fixed), so scrolling never repaints it
+    bg = (f".stApp {{ background: {t['base']}; }}"
+          f'.stApp::before {{ content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;'
+          f' transform: translateZ(0);'
+          f' background: url("{data_uri(art_a)}") {pa} no-repeat, url("{data_uri(art_b)}") {pb} no-repeat,'
           f" radial-gradient(1100px 620px at 6% -12%, rgba({rgb(t['glow'])},.45), transparent 60%),"
           f" radial-gradient(900px 560px at 100% 0%, rgba({rgb(t['acc'])},.14), transparent 55%),"
           f" radial-gradient(900px 620px at 50% 118%, rgba({rgb(t['glow'])},.22), transparent 62%),"

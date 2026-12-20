@@ -46,29 +46,38 @@ if d.empty:
 
 # ---- map ---------------------------------------------------------------------------------------------
 section("Live threat map", f"{algo} zones · outlines show each zone's boundary, coloured by risk", "map")
-pts = d.sample(min(len(d), 25_000), random_state=0).copy()
-pts["Zone"] = pts[zcol].map(lambda z: "Noise" if z < 0 else f"Zone {z}")
-pts["Risk"] = pts[zcol].map(lambda z: risk_label(risk_of[z]) if z in risk_of else "Not in a hotspot")
-pts["Type"] = pts["primary_type"].astype(str).str.title()
+# The map is the heaviest thing in the app: fewer points (still dense at this zoom) and short hover text keep the
+# chart small, so the page switches without lag. Traces are built directly, one per colour group.
+n_pts = 7_000 if T["mobile"] else 12_000
+pts = d.sample(min(len(d), n_pts), random_state=0)
+zone_txt = pts[zcol].map(lambda z: "Noise" if z < 0 else f"Zone {z}")
+risk_txt = pts[zcol].map({z: risk_label(r) for z, r in risk_of.items()}).fillna("Not in a hotspot")
+hover_txt = (pts["primary_type"].astype(str).str.title() + "<br>" + zone_txt + " · " + risk_txt + "<br>"
+             + pts["date"].dt.strftime("%d %b %Y %H:%M"))
 
-hover = {"Type": True, "Zone": True, "Risk": True, "block": True, "date": "|%d %b %Y %H:%M",
-         "latitude": False, "longitude": False}
-common = dict(lat="latitude", lon="longitude", zoom=8.9 if T["mobile"] else 9.6, center=CHICAGO_CENTER,
-              map_style=MAP_STYLE, height=470 if T["mobile"] else 620)
+common = dict(zoom=8.9 if T["mobile"] else 9.6, center=CHICAGO_CENTER, map_style=MAP_STYLE,
+              height=470 if T["mobile"] else 620)
 if view == "Density heatmap":
-    fig = px.density_map(d.sample(min(len(d), 80_000), random_state=0), radius=6,
+    fig = px.density_map(d.sample(min(len(d), 50_000), random_state=0), lat="latitude", lon="longitude", radius=6,
                          color_continuous_scale=T["ramp"], **common)
     fig.update_layout(coloraxis_colorbar=dict(title="Density"))
-elif view == "Risk level":
-    cmap = {risk_label(r): RISK_COLORS[r] for r in RISK_ORDER} | {"Not in a hotspot": NOISE_GREY}
-    fig = px.scatter_map(pts, color="Risk", color_discrete_map=cmap, hover_data=hover, opacity=0.45,
-                         category_orders={"Risk": list(cmap)}, **common)
 else:
-    zc = cluster_color_map(prof["zone"].tolist() + ([-1] if (pts[zcol] < 0).any() else []))
-    cmap = {("Noise" if z < 0 else f"Zone {z}"): c for z, c in zc.items()}
-    fig = px.scatter_map(pts, color="Zone", color_discrete_map=cmap, hover_data=hover, opacity=0.45,
-                         category_orders={"Zone": list(cmap)}, **common)
-fig.update_traces(marker=dict(size=5), selector=dict(type="scattermap"))
+    if view == "Risk level":
+        groups = risk_txt
+        cmap = {risk_label(r): RISK_COLORS[r] for r in RISK_ORDER} | {"Not in a hotspot": NOISE_GREY}
+    else:
+        groups = zone_txt
+        zc = cluster_color_map(prof["zone"].tolist() + ([-1] if (pts[zcol] < 0).any() else []))
+        cmap = {("Noise" if z < 0 else f"Zone {z}"): c for z, c in zc.items()}
+    fig = go.Figure()
+    for name, colour in cmap.items():
+        m = (groups == name).to_numpy()
+        if not m.any():
+            continue
+        fig.add_trace(go.Scattermap(lat=pts["latitude"].to_numpy()[m].round(5), lon=pts["longitude"].to_numpy()[m].round(5),
+                                    mode="markers", name=name, marker=dict(size=5, color=colour, opacity=0.5),
+                                    text=hover_txt.to_numpy()[m], hovertemplate="%{text}<extra></extra>"))
+    fig.update_layout(map=dict(style=MAP_STYLE, center=CHICAGO_CENTER, zoom=common["zoom"]), height=common["height"])
 
 # cluster boundaries (convex hull of each zone's core 95% of crimes) + centre labels
 for z, poly in clu["hulls"][algo].items():

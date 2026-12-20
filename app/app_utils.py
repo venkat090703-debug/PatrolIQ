@@ -265,6 +265,35 @@ def _theme_css(key: str) -> str:
     return th.build_css(key, a, b)
 
 
+@st.cache_resource(show_spinner=False)
+def warm_up() -> bool:
+    """Load every data file and build every page theme once per server, in a background thread.
+
+    Called from the entry point, so the first visit to any page does not wait for its data. Runs once per server
+    process (cache_resource); the page scripts share the same caches, so they find everything already loaded.
+    """
+    import logging
+    import threading
+
+    def work():
+        # no browser session belongs to this thread: silence Streamlit's "missing ScriptRunContext" notice
+        logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").setLevel(logging.ERROR)
+        for f in (load_summary, load_clustering, load_profiles, load_sample, load_embeddings, load_dimred,
+                  load_temporal_agg, load_daily, load_zone_hour, load_mlflow_runs, load_registry, load_geo_model):
+            try:
+                f()
+            except Exception:  # a missing file is reported by the page that needs it
+                pass
+        for key in THEMES:
+            try:
+                _theme_css(key)
+            except Exception:
+                pass
+
+    threading.Thread(target=work, name="spd-warm-up", daemon=True).start()
+    return True
+
+
 def is_mobile() -> bool:
     """True for phones and tablets (from the browser's user agent), so maps and tall charts can fit the screen."""
     try:
