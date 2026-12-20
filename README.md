@@ -2,6 +2,9 @@
 
 **App: SPD - States Patrol Delta**
 
+[![Open the live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://venkat090703-debug-patroliq-apphome-ejorfr.streamlit.app/)
+**Live app:** https://venkat090703-debug-patroliq-apphome-ejorfr.streamlit.app/
+
 Unsupervised machine learning on the **600,000 most recent Chicago crime records** (596,033 after cleaning) to find crime hotspots,
 time-based crime patterns and the factors that drive them - delivered as a multi-page Streamlit app with
 full MLflow experiment tracking.
